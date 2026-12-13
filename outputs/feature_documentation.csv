@@ -1,0 +1,6 @@
+Feature,Data Type,Description,Formula,Purpose
+car_age,int64,Age of the vehicle in years relative to the 2025 reference year.,2025 - year (clipped >= 0),"Directly models vehicle age depreciation, which strongly drives resale value."
+age_group,category / ordinal (0-3),Vehicle lifecycle bracket based on car_age.,"0-3 yrs (<=3), 4-7 yrs (4-7), 8-11 yrs (8-11), 12+ yrs (>=12)","Captures non-linear market depreciation tiers across newer, mid-age, mature, and older cars."
+km_per_year,float64,Average annual kilometres driven since manufacture.,"km_driven / max(car_age, 1)",Measures usage intensity while safely preventing division by zero for 0-year-old cars.
+brand_category,category / ordinal (0-2),Empirical manufacturer market tier grounded in median brand prices.,"Budget (Renault, Maruti Suzuki, Tata); Mid-Range (VW, Hyundai, Honda, Skoda); Upper-Tier (Kia, Mahindra, Toyota)",Summarizes brand positioning and SUV/MUV mix into an ordered signal.
+engine_tier,category / ordinal (0-3),Engine displacement bracket separating EVs and discrete ICE clusters.,"Electric (0 cc), Compact (<=1200 cc), Mid-Size (1201-1600 cc), Large (>1600 cc)",Groups discrete engine blocks into ordered performance/taxation classes.
